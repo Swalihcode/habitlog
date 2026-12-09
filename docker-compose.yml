@@ -1,13 +1,16 @@
 services:
   db:
     image: postgres:15
-    env_file: .env
-    volume: habitlog-data:/var/lib/postgresql/data
-  app:
-    -build: .
-    port: 
-    - "5000:5000"
-    env_file: .env
+    env_file: 
+      - .env
+    volume: 
+      - habitlog-data:/var/lib/postgresql/data
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file: 
+      - .env
     depends_on:
       - db
   web:
@@ -16,3 +19,5 @@ services:
       - "3000:80"
     depends_on:
       - api
+volumes:
+  habitlog-data:
