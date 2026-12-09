@@ -4,7 +4,7 @@ services:
     env_file: 
       - .env
     volume: 
-      - habitlog-data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
   api:
     build: .
     ports:
@@ -20,4 +20,4 @@ services:
     depends_on:
       - api
 volumes:
-  habitlog-data:
+  postgres_data:
